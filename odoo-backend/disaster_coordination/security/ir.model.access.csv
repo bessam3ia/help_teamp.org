@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_disaster_request_public,disaster.request.public,model_disaster_request,,1,1,1,0
+access_disaster_request_manager,disaster.request.manager,model_disaster_request,group_disaster_manager,1,1,1,1
+access_disaster_incident_user,disaster.incident.user,model_disaster_incident,,1,1,1,0
+access_disaster_incident_manager,disaster.incident.manager,model_disaster_incident,group_disaster_manager,1,1,1,1
+access_disaster_need_user,disaster.need.user,model_disaster_request_need,,1,1,1,1
+access_disaster_responder_user,disaster.responder.user,model_disaster_responder,,1,1,1,0
+access_disaster_responder_manager,disaster.responder.manager,model_disaster_responder,group_disaster_manager,1,1,1,1
+access_disaster_organization_user,disaster.organization.user,model_disaster_organization,,1,1,1,0
+access_disaster_organization_manager,disaster.organization.manager,model_disaster_organization,group_disaster_manager,1,1,1,1
+access_disaster_resource_user,disaster.resource.user,model_disaster_resource,,1,1,1,0
+access_disaster_resource_manager,disaster.resource.manager,model_disaster_resource,group_disaster_manager,1,1,1,1
+access_disaster_audit_log_user,disaster.audit.log.user,model_disaster_audit_log,,1,0,1,0
+access_disaster_audit_log_manager,disaster.audit.log.manager,model_disaster_audit_log,group_disaster_manager,1,1,1,1

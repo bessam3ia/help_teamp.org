@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang=en>
+<head>
+  <meta charset=UTF-8>
+  <meta name=viewport content=width=device-width, initial-scale=1.0>
+  <title>Global Disaster Emergency Help Network</title>
+  <link rel=manifest href=manifest.json>
+  <link rel=stylesheet href=src/styles/main.css>
+  <meta name=theme-color content=#d9534f>
+  <meta name=description content=Zero-Install Lightweight Emergency Disaster Help Request PWA with Offline Outbox & SMS Fallback>
+</head>
+<body>
+
+  <header class=header>
+    <h1 id=t-title>Global Disaster Help Network</h1>
+    <p id=t-subtitle>Request emergency rescue, food, water, shelter, or medical aid.</p>
+    <select id=lang-select class=lang-selector aria-label=Select Language>
+      <option value=en>English</option>
+      <option value=fr>Français</option>
+      <option value=ar>العربية</option>
+      <option value=es>Español</option>
+    </select>
+  </header>
+
+  <main class=container>
+    <!-- Offline status notification -->
+    <div id=offline-banner class=alert-notice style=display: none;>
+      <span id=t-offline_notice>Offline Mode: Saved locally. Will auto-sync when connection returns.</span>
+    </div>
+
+    <!-- Active Request Check-in & Status Box (Accordion) -->
+    <div class=card style=background-color: #f1f7fe; border-color: #bee5eb;>
+      <details id=checkin-details>
+        <summary style=cursor: pointer; font-weight: bold; color: #0c5460;>
+          <span id=t-checkin_title>Active Request Check-in & Status</span>
+        </summary>
+        <div style=margin-top: 0.8rem;>
+          <p id=t-checkin_desc style=font-size: 0.88rem; color: #495057; margin-bottom: 0.6rem;>
+            Already submitted a request? Check your status or confirm you still need aid.
+          </p>
+          <div class=form-group>
+            <input type=text id=checkin-ref class=form-control placeholder=Request Reference (e.g. REQ-2026-0042)>
+          </div>
+          <div style=display: flex; gap: 0.5rem; flex-wrap: wrap;>
+            <button type=button id=btn-confirm-need class=btn btn-outline style=flex: 1;>
+              <span id=t-confirm_still_need>Yes, Still Need Help</span>
+            </button>
+            <button type=button id=btn-mark-resolved class=btn btn-outline style=flex: 1; border-color: #28a745; color: #28a745;>
+              <span id=t-mark_resolved>Help Arrived / Resolved</span>
+            </button>
+          </div>
+          <div id=checkin-result style=margin-top: 0.6rem; font-size: 0.88rem; font-weight: bold; display: none;></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Main Intake Form -->
+    <form id=disaster-form>
+
+      <!-- Immediate Danger Card -->
+      <div class=card card-danger>
+        <div class=form-group>
+          <label id=t-immediate_danger>🚨 Immediate Life Threat / Rescue Needed?</label>
+          <div style=display: flex; gap: 1.5rem; margin-top: 0.3rem;>
+            <label class=checkbox-label>
+              <input type=radio name=immediateDanger value=yes> <span id=t-yes>YES</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=radio name=immediateDanger value=no checked> <span id=t-no>NO</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reporter Contact & Location -->
+      <div class=card>
+        <div class=form-group>
+          <label for=phone id=t-phone_label>Phone Number (to receive updates)</label>
+          <input type=tel id=phone name=phone class=form-control placeholder=+1 555 0199 or local number required>
+        </div>
+
+        <div class=form-group>
+          <label id=t-location>Location Confirmation</label>
+          <div id=map-container></div>
+        </div>
+
+        <div class=form-group>
+          <label for=landmark id=t-landmark_label>Landmark / Location Description</label>
+          <input type=text id=landmark name=landmark class=form-control placeholder=e.g. Near El-Baraka Mosque / Blue Gate / Floor 2>
+        </div>
+      </div>
+
+      <!-- Household & Vulnerability -->
+      <div class=card>
+        <div class=form-group>
+          <label for=householdSize id=t-household_size>Total Household Members Affected</label>
+          <input type=number id=householdSize name=householdSize class=form-control value=1 min=1>
+        </div>
+
+        <div class=form-group>
+          <label id=t-vulnerable_members>Vulnerable Members Present</label>
+          <div class=checkbox-group>
+            <label class=checkbox-label>
+              <input type=checkbox name=vulnerable value=elderly> <span id=t-elderly>Elderly (65+)</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=vulnerable value=infants> <span id=t-infants>Infants / Children</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=vulnerable value=pregnant> <span id=t-pregnant>Pregnant Women</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=vulnerable value=disabled> <span id=t-disabled>Disabled / Medical Condition</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Needs Category -->
+      <div class=card>
+        <div class=form-group>
+          <label id=t-needs_category>Needs Assessment</label>
+          <div class=checkbox-group>
+            <label class=checkbox-label>
+              <input type=checkbox name=need_water id=need_water> <span id=t-need_water>💧 Clean Water</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=need_food id=need_food> <span id=t-need_food>🍞 Food Supplies</span>
+            </label>
+
+            <!-- Food Sub-Detail -->
+            <div id=food-detail-box style=margin-left: 1.5rem; display: none; background: #fff8e6; padding: 0.6rem; border-radius: 4px; border: 1px solid #ffeeba;>
+              <label id=t-food_type style=font-size: 0.85rem; font-weight: bold;>Food Requirement Detail</label>
+              <select id=foodStorage name=foodStorage class=form-control style=margin-top: 0.3rem;>
+                <option value=non_perishable id=t-food_non_perishable>Non-Perishable / Long Shelf-Life</option>
+                <option value=daily id=t-food_daily>Daily Ready-to-Eat</option>
+                <option value=refrigerated id=t-food_refrigerated>Requires Cold Chain / Refrigerator</option>
+              </select>
+            </div>
+
+            <label class=checkbox-label>
+              <input type=checkbox name=need_shelter id=need_shelter> <span id=t-need_shelter>⛺ Shelter / Tents / Blankets</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=need_clothing id=need_clothing> <span id=t-need_clothing>👕 Warm Clothing</span>
+            </label>
+            <label class=checkbox-label>
+              <input type=checkbox name=need_medical id=need_medical> <span id=t-need_medical>🩺 First Aid / Medical Emergency</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type=submit class=btn btn-primary id=t-submit_button>SUBMIT EMERGENCY REQUEST</button>
+
+      <!-- SMS Direct Fallback Action -->
+      <div id=sms-fallback-container style=display: block; margin-top: 1rem;>
+        <p id=t-sms_fallback_info style=font-size: 0.8rem; color: #6c757d; text-align: center; margin-bottom: 0.3rem;>
+          If data connection is failing, tap below to send via native cellular SMS.
+        </p>
+        <a id=sms-fallback-link href=# class=btn btn-sms>
+          <span id=t-sms_fallback_btn>📱 Send Request via Direct Free SMS</span>
+        </a>
+      </div>
+    </form>
+
+    <!-- Link to Public Map Layer -->
+    <div class=nav-links>
+      <a href=map.html class=public-map-btn id=t-public_map_link>
+        🗺️ View Public Situation Map (Shelters, Water, Hazards)
+      </a>
+    </div>
+  </main>
+
+  <script type=module src=src/app.js></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "reporter-pwa",
+  "version": "1.0.0",
+  "description": "Zero-Install Offline-First PWA for Disaster Victims with SMS Deep-Link Fallback",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx serve public -l 3000"
+  },
+  "keywords": ["disaster", "pwa", "offline-first", "emergency", "sms-fallback"],
+  "author": "Global Help Network",
+  "license": "MIT"
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 30-Day PII Auto-Anonymization Cron Job -->
+        <record id="ir_cron_auto_anonymize_disaster_pii" model="ir.cron">
+            <field name="name">Disaster Coordination: 30-Day PII Auto-Anonymization</field>
+            <field name="model_id" ref="model_disaster_audit_log"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_anonymize_old_pii()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="priority">5</field>
+        </record>
+    </data>
+</odoo>

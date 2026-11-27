@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Disaster Responder Mobile App (Field Console)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #e9ecef; margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .phone-container { width: 380px; height: 740px; background: #f8f9fa; border: 12px solid #333; border-radius: 40px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .status-bar { height: 24px; background: #d9534f; color: white; display: flex; justify-content: space-between; padding: 0 15px; font-size: 12px; align-items: center; }
+    .app-header { background: #d9534f; color: white; padding: 15px; text-align: center; }
+    .app-header h2 { margin: 0; font-size: 18px; }
+    .app-header p { margin: 3px 0 0 0; font-size: 12px; opacity: 0.9; }
+    .content { flex: 1; padding: 15px; overflow-y: auto; }
+    .card { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+    .danger-card { background: #fff5f5; border-color: #f5c6cb; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; }
+    .triage-badge { background: #d9534f; color: white; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
+    .btn { display: block; width: 100%; padding: 10px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; text-align: center; margin-top: 6px; box-sizing: border-box; }
+    .btn-enroute { background: #ffc107; color: #333; }
+    .btn-resolved { background: #28a745; color: white; }
+    .btn-sync { background: #007bff; color: white; padding: 6px 12px; font-size: 12px; border-radius: 4px; border: none; cursor: pointer; }
+    .alert-banner { background: #d4edda; color: #155724; padding: 8px; font-size: 12px; border-radius: 4px; margin-bottom: 10px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <div class="status-bar">
+      <span>18:20</span>
+      <span>📶 4G | 🔋 98%</span>
+    </div>
+    
+    <div class="app-header">
+      <h2>Global Help Responder</h2>
+      <p>Field Operations & Rescue Dispatch</p>
+    </div>
+
+    <div class="content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span style="font-weight: bold; font-size: 15px;">Assigned Priority Queue</span>
+        <button class="btn-sync" onclick="triggerSync()">🔄 Sync Now</button>
+      </div>
+
+      <div id="sync-banner" class="alert-banner">✅ SQLite Outbox Queue Synced with Odoo Backend!</div>
+
+      <!-- Ticket 1 -->
+      <div class="card danger-card">
+        <div class="card-header">
+          <strong style="color: #333;">REQ/2026/0001</strong>
+          <span class="triage-badge">Triage: 85 / 100</span>
+        </div>
+        <div style="color: #d9534f; font-weight: bold; font-size: 12px; margin: 4px 0;">🚨 IMMEDIATE LIFE THREAT / RESCUE</div>
+        <div style="font-size: 13px; color: #495057;">📞 Phone: +1 555 0199</div>
+        <div style="font-size: 13px; color: #495057;">📍 Location: 36.7538, 3.0588 (Hospital Gate)</div>
+        <div style="font-size: 13px; color: #495057;">📦 Needs: WATER, MEDIC, COLD-CHAIN FOOD</div>
+        <button class="btn btn-enroute" onclick="updateStatus('REQ/2026/0001', 'EN ROUTE')">🚚 En Route / On The Way</button>
+        <button class="btn btn-resolved" onclick="updateStatus('REQ/2026/0001', 'DELIVERED/RESOLVED')">✅ Delivered / Resolved</button>
+      </div>
+
+      <!-- Ticket 2 -->
+      <div class="card">
+        <div class="card-header">
+          <strong>REQ/2026/0004</strong>
+          <span class="triage-badge" style="background: #6c757d;">Triage: 60 / 100</span>
+        </div>
+        <div style="font-size: 13px; color: #495057; margin-top: 4px;">📞 Phone: +213 661 000 111</div>
+        <div style="font-size: 13px; color: #495057;">📍 Location: El-Baraka Mosque / Blue Door</div>
+        <div style="font-size: 13px; color: #495057;">📦 Needs: SHELTER, NON-PERISHABLE FOOD</div>
+        <button class="btn btn-enroute" onclick="updateStatus('REQ/2026/0004', 'EN ROUTE')">🚚 En Route / On The Way</button>
+        <button class="btn btn-resolved" onclick="updateStatus('REQ/2026/0004', 'DELIVERED/RESOLVED')">✅ Delivered / Resolved</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateStatus(ref, newStatus) {
+      alert(`[Offline SQLite Outbox] Updated ${ref} status to ${newStatus}. Queued for sync.`);
+    }
+
+    function triggerSync() {
+      const banner = document.getElementById('sync-banner');
+      banner.style.display = 'block';
+      setTimeout(() => banner.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

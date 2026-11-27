@@ -1,0 +1,17 @@
+﻿
+# Added for GitHub sync
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+*.db
+.DS_Store
+Thumbs.db

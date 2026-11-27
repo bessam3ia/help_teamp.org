@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Resource Form View -->
+    <record id="view_disaster_resource_form" model="ir.ui.view">
+        <field name="name">disaster.resource.form</field>
+        <field name="model">disaster.resource</field>
+        <field name="arch" type="xml">
+            <form string="Relief Inventory Stockpile">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Resource Details">
+                            <field name="category"/>
+                            <field name="organization_id"/>
+                            <field name="has_cold_chain_capacity"/>
+                            <field name="location_desc"/>
+                        </group>
+                        <group string="Stock Quantities">
+                            <field name="quantity_on_hand"/>
+                            <field name="quantity_allocated"/>
+                            <field name="quantity_available"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Resource Tree View -->
+    <record id="view_disaster_resource_tree" model="ir.ui.view">
+        <field name="name">disaster.resource.tree</field>
+        <field name="model">disaster.resource</field>
+        <field name="arch" type="xml">
+            <tree string="Relief Inventory Stockpiles" decoration-danger="quantity_available==0" decoration-warning="quantity_available&lt;10">
+                <field name="name"/>
+                <field name="organization_id"/>
+                <field name="category"/>
+                <field name="quantity_on_hand"/>
+                <field name="quantity_allocated"/>
+                <field name="quantity_available"/>
+                <field name="has_cold_chain_capacity"/>
+                <field name="location_desc"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Resource Pivot View -->
+    <record id="view_disaster_resource_pivot" model="ir.ui.view">
+        <field name="name">disaster.resource.pivot</field>
+        <field name="model">disaster.resource</field>
+        <field name="arch" type="xml">
+            <pivot string="Inventory Stockpile Analytics">
+                <field name="organization_id" type="row"/>
+                <field name="category" type="col"/>
+                <field name="quantity_available" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

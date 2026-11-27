@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Organization Form View -->
+    <record id="view_disaster_organization_form" model="ir.ui.view">
+        <field name="name">disaster.organization.form</field>
+        <field name="model">disaster.organization</field>
+        <field name="arch" type="xml">
+            <form string="Participating Relief NGO / Agency">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identifier &amp; Company">
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Emergency Contact">
+                            <field name="contact_email"/>
+                            <field name="contact_phone"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Designated Coordinators">
+                            <field name="coordinator_user_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Active Responders">
+                            <field name="responder_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="phone"/>
+                                    <field name="capabilities"/>
+                                    <field name="availability_status" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Inventory Resources">
+                            <field name="resource_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="quantity_on_hand"/>
+                                    <field name="quantity_allocated"/>
+                                    <field name="quantity_available"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Organization Tree View -->
+    <record id="view_disaster_organization_tree" model="ir.ui.view">
+        <field name="name">disaster.organization.tree</field>
+        <field name="model">disaster.organization</field>
+        <field name="arch" type="xml">
+            <tree string="Participating Relief NGOs">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="contact_phone"/>
+                <field name="contact_email"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Window Actions -->
+    <record id="action_disaster_request" model="ir.actions.act_window">
+        <field name="name">Emergency Requests</field>
+        <field name="res_model">disaster.request</field>
+        <field name="view_mode">kanban,tree,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No disaster requests reported yet.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_disaster_incident" model="ir.actions.act_window">
+        <field name="name">Incident Spatial Clusters</field>
+        <field name="res_model">disaster.incident</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No active clustered incidents.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_disaster_responder" model="ir.actions.act_window">
+        <field name="name">Field Responders</field>
+        <field name="res_model">disaster.responder</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <record id="action_disaster_resource" model="ir.actions.act_window">
+        <field name="name">Relief Inventory Stockpiles</field>
+        <field name="res_model">disaster.resource</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="action_disaster_organization" model="ir.actions.act_window">
+        <field name="name">Relief NGOs &amp; Agencies</field>
+        <field name="res_model">disaster.organization</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_disaster_audit_log" model="ir.actions.act_window">
+        <field name="name">Audit Trail &amp; PII History</field>
+        <field name="res_model">disaster.audit.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Top Root Menu -->
+    <menuitem id="menu_disaster_root" name="Disaster Coordination" sequence="10" web_icon="disaster_coordination,static/description/icon.png"/>
+
+    <!-- Operations Submenu -->
+    <menuitem id="menu_disaster_ops_category" name="Operations &amp; Dispatch" parent="menu_disaster_root" sequence="1"/>
+    <menuitem id="menu_disaster_request_action" name="Emergency Requests" parent="menu_disaster_ops_category" action="action_disaster_request" sequence="1"/>
+    <menuitem id="menu_disaster_incident_action" name="Spatial Incident Clusters" parent="menu_disaster_ops_category" action="action_disaster_incident" sequence="2"/>
+    <menuitem id="menu_disaster_responder_action" name="Field Responders" parent="menu_disaster_ops_category" action="action_disaster_responder" sequence="3"/>
+
+    <!-- Logistics Submenu -->
+    <menuitem id="menu_disaster_logistics_category" name="Logistics &amp; NGOs" parent="menu_disaster_root" sequence="2"/>
+    <menuitem id="menu_disaster_resource_action" name="Stockpile Inventory" parent="menu_disaster_logistics_category" action="action_disaster_resource" sequence="1"/>
+    <menuitem id="menu_disaster_organization_action" name="Partner Organizations" parent="menu_disaster_logistics_category" action="action_disaster_organization" sequence="2"/>
+
+    <!-- Compliance & Auditing Submenu -->
+    <menuitem id="menu_disaster_compliance_category" name="Auditing &amp; Compliance" parent="menu_disaster_root" sequence="3"/>
+    <menuitem id="menu_disaster_audit_log_action" name="PII Anonymization &amp; Audit Logs" parent="menu_disaster_compliance_category" action="action_disaster_audit_log" sequence="1"/>
+</odoo>

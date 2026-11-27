@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Module Category -->
+    <record id="module_category_disaster_coordination" model="ir.module.category">
+        <field name="name">Disaster Emergency Coordination</field>
+        <field name="description">Manage disaster requests, triage scoring, spatial clustering, and logistics.</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Security Groups -->
+    <record id="group_disaster_user" model="res.groups">
+        <field name="name">Public Intake / Volunteer</field>
+        <field name="category_id" ref="module_category_disaster_coordination"/>
+    </record>
+
+    <record id="group_disaster_responder" model="res.groups">
+        <field name="name">Field Responder</field>
+        <field name="category_id" ref="module_category_disaster_coordination"/>
+        <field name="implied_ids" eval="[(4, ref('group_disaster_user'))]"/>
+    </record>
+
+    <record id="group_disaster_coordinator" model="res.groups">
+        <field name="name">NGO Coordinator</field>
+        <field name="category_id" ref="module_category_disaster_coordination"/>
+        <field name="implied_ids" eval="[(4, ref('group_disaster_responder'))]"/>
+    </record>
+
+    <record id="group_disaster_manager" model="res.groups">
+        <field name="name">Disaster Response Administrator</field>
+        <field name="category_id" ref="module_category_disaster_coordination"/>
+        <field name="implied_ids" eval="[(4, ref('group_disaster_coordinator'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Multi-Company / Multi-Org Record Rules -->
+    <record id="rule_disaster_request_multi_company" model="ir.rule">
+        <field name="name">Disaster Request Multi-Company Rule</field>
+        <field name="model_id" ref="model_disaster_request"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_disaster_resource_multi_company" model="ir.rule">
+        <field name="name">Disaster Resource Multi-Company Rule</field>
+        <field name="model_id" ref="model_disaster_resource"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_disaster_responder_case_isolation" model="ir.rule">
+        <field name="name">Field Responder Case Assignment Rule</field>
+        <field name="model_id" ref="model_disaster_request"/>
+        <field name="groups" eval="[(4, ref('group_disaster_responder'))]"/>
+        <field name="domain_force">['|', '|', ('responder_id.user_id', '=', user.id), ('organization_id.coordinator_user_ids', 'in', [user.id]), ('organization_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
