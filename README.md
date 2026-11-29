@@ -50,7 +50,7 @@ A lightweight, cross-platform disaster response coordination platform designed t
 
 ## Key Features
 
-1. **Global i18n Support**: Multilingual support (English, French, Arabic, Spanish, Berber, etc.).
+1. **Global i18n Support**: Multilingual support (English, French, Arabic, Spanish, etc.).
 2. **Zero-Data Fallback**: Seamless transition from Web PWA to pre-filled native SMS (`sms:` protocol) when cellular internet fails.
 3. **Automated Triage Matrix**: Prioritizes life threats, vulnerable members (elderly, infants, pregnant, disabled), and stale check-in timeouts automatically.
 4. **Spatial/Temporal Incident Clustering**: Groups requests within 150m and 3 hours into a single parent incident to eliminate duplicate dispatches.
